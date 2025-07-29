@@ -4,12 +4,14 @@ import type React from "react"
 
 import { useState } from "react"
 import Link from "next/link"
+import { useUserStore } from "@/stores/useUserStore"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ArrowLeft, Lightbulb, Plus, X, Sparkles } from "lucide-react"
+import { createClient } from "@/lib/supabase"
 
 const suggestedTags = [
   "AI",
@@ -31,6 +33,7 @@ export default function PostIdeaPage() {
   const [description, setDescription] = useState("")
   const [tags, setTags] = useState<string[]>([])
   const [customTag, setCustomTag] = useState("")
+  const user = useUserStore((state) => state.user)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const addTag = (tag: string) => {
@@ -55,7 +58,14 @@ export default function PostIdeaPage() {
     setIsSubmitting(true)
 
     // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 2000))
+    
+    const { data, error } = await createClient()
+      .from("ideas")
+      .insert({
+        title: title,      
+        description: description, 
+        user_id: user?.id,  
+      });
 
     // Reset form
     setTitle("")
@@ -63,8 +73,14 @@ export default function PostIdeaPage() {
     setTags([])
     setIsSubmitting(false)
 
+    if(error){
+      console.error(error.message)
+    }
+
+    alert("idea posted successfully!")
+
     // In a real app, you'd redirect to the new idea page
-    alert("Idea posted successfully! 🎉")
+  
   }
 
   return (

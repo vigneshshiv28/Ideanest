@@ -11,11 +11,11 @@ import Link from "next/link";
 
 interface IdeaCardProps {
   idea: Idea;
-  upvotedIdeas: string[];
+
   handleUpvote: (ideaId: string) => void;
 }
 
-export function IdeaCard({ idea,upvotedIdeas,handleUpvote }: IdeaCardProps){
+export function IdeaCard({ idea,handleUpvote }: IdeaCardProps){
  
   return (
     <Card
@@ -31,17 +31,6 @@ export function IdeaCard({ idea,upvotedIdeas,handleUpvote }: IdeaCardProps){
               </h3>
             </Link>
             <p className="text-amber-700 text-sm leading-relaxed mb-3">{idea.description}</p>
-            <div className="flex flex-wrap gap-1 mb-3">
-              {idea.tags.map((tag) => (
-                <Badge
-                  key={tag}
-                  variant="outline"
-                  className="text-xs border-orange-200 text-orange-600 bg-orange-50 rounded-full"
-                >
-                  {tag}
-                </Badge>
-              ))}
-            </div>
             <div className="flex items-center justify-between">
               <p className="text-sm text-amber-600">
                 by {idea.author} • {idea.timeAgo}
@@ -49,18 +38,18 @@ export function IdeaCard({ idea,upvotedIdeas,handleUpvote }: IdeaCardProps){
               <button
                 onClick={() => handleUpvote(idea.id)}
                 className={`flex items-center gap-2 px-3 py-1 rounded-full transition-all duration-200 ${
-                  upvotedIdeas.includes(idea.id)
+                  idea.isUpvoted
                     ? "bg-pink-100 text-pink-600"
                     : "hover:bg-orange-50 text-amber-600 hover:text-orange-600"
                 }`}
               >
                 <Heart
                   className={`w-4 h-4 transition-all duration-200 ${
-                    upvotedIdeas.includes(idea.id) ? "fill-current" : ""
+                    idea.isUpvoted ? "fill-current" : ""
                   }`}
                 />
                 <span className="text-sm font-medium">
-                  {idea.upvotes + (upvotedIdeas.includes(idea.id) ? 1 : 0)}
+                  {idea.upvotes}
                 </span>
               </button>
             </div>

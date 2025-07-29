@@ -112,6 +112,86 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+@layer utilities {
+  .bg-warm {
+    background-color: var(--background);
+  }
+
+  .text-warm {
+    color: var(--foreground);
+  }
+
+  .border-warm {
+    border-color: var(--border);
+  }
+
+  .btn-primary {
+    @apply px-3 py-2 sm:px-6 text-sm rounded-full text-white;
+    background-color: var(--primary);
+  }
+
+  .btn-primary:hover {
+    background-color: oklch(0.55 0.18 30); /* Slightly darker orange */
+  }
+
+  .btn-outline-warm {
+    @apply text-sm px-2 sm:px-3;
+    color: var(--foreground);
+  }
+
+  .card-logo {
+    background-color: var(--primary);
+    @apply w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center;
+  }
+
+  .icon-light {
+    color: var(--primary-foreground);
+  }
+
+  .search-icon {
+    color: var(--accent);
+  }
+
+  .input-warm {
+    @apply rounded-full h-10 sm:h-11 text-sm sm:text-base pl-9 sm:pl-10;
+    background-color: var(--background);
+    border-color: var(--border);
+  }
+
+  .input-warm:focus {
+    border-color: var(--primary);
+    outline-color: var(--primary);
+  }
+
+  .empty-state-icon {
+    background-color: var(--accent);
+    @apply w-16 h-16 sm:w-24 sm:h-24 rounded-full flex items-center justify-center mx-auto mb-4;
+  }
+
+  .empty-state-heading {
+    @apply text-lg sm:text-xl font-semibold;
+    color: var(--primary);
+  }
+
+  .empty-state-text {
+    @apply text-sm sm:text-base;
+    color: var(--foreground);
+  }
+
+  .tab-active {
+    @apply border-b-2 text-center text-sm font-medium sm:px-6 py-3 sm:py-4;
+    border-color: var(--primary);
+    color: var(--foreground);
+  }
+
+  .tab-inactive {
+    @apply border-b-2 text-center text-sm font-medium sm:px-6 py-3 sm:py-4 hover:text-warm;
+    border-color: transparent;
+    color: var(--muted-foreground);
+  }
+}
+
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

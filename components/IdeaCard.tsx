@@ -1,61 +1,55 @@
 "use client"
 
+import { ArrowBigUp } from "lucide-react"
 import {
   Card,
+  CardDescription,
   CardHeader,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge"
-import { Idea } from "@/types/ideas";
-import { Heart } from "lucide-react";
-import Link from "next/link";
+  CardTitle,
+} from "@/components/ui/card"
+import type { Idea } from "@/types/ideas"
 
 interface IdeaCardProps {
-  idea: Idea;
-
-  handleUpvote: (ideaId: string) => void;
+  idea: Idea
+  handleUpvote: (ideaId: string) => void
+  onIdeaClick: (ideaID: string) => void
 }
 
-export function IdeaCard({ idea,handleUpvote }: IdeaCardProps){
- 
+export function IdeaCard({ idea, handleUpvote, onIdeaClick }: IdeaCardProps) {
   return (
-    <Card
-      key={idea.id}
-      className="group hover:shadow-lg transition-all duration-300 border-orange-200 hover:border-orange-300 bg-cream-50 rounded-2xl"
-    >
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between">
-          <div className="flex-1">
-            <Link href={`/idea/${idea.id}`}>
-              <h3 className="font-semibold text-lg text-amber-900 group-hover:text-orange-600 transition-colors duration-200 cursor-pointer mb-2">
-                {idea.title}
-              </h3>
-            </Link>
-            <p className="text-amber-700 text-sm leading-relaxed mb-3">{idea.description}</p>
-            <div className="flex items-center justify-between">
-              <p className="text-sm text-amber-600">
-                by {idea.author} • {idea.timeAgo}
-              </p>
-              <button
-                onClick={() => handleUpvote(idea.id)}
-                className={`flex items-center gap-2 px-3 py-1 rounded-full transition-all duration-200 ${
-                  idea.isUpvoted
-                    ? "bg-pink-100 text-pink-600"
-                    : "hover:bg-orange-50 text-amber-600 hover:text-orange-600"
-                }`}
-              >
-                <Heart
-                  className={`w-4 h-4 transition-all duration-200 ${
-                    idea.isUpvoted ? "fill-current" : ""
-                  }`}
-                />
-                <span className="text-sm font-medium">
-                  {idea.upvotes}
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </CardHeader>
+    <Card className="flex flex-row items-start border-2 bg-white dark:bg-black rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-3">
+      <div
+        className="flex-1 cursor-pointer"
+        onClick={() => onIdeaClick(idea.id)}
+      >
+        <CardHeader className="p-0">
+          <CardTitle className="text-lg text-chart-1 font-semibold hover:text-chart-5 transition-colors duration-300">
+            {idea.title}
+          </CardTitle>
+          <CardDescription className="text-sm text-chart-1/80">
+            Posted by {idea.author} • {idea.timeAgo}
+          </CardDescription>
+        </CardHeader>
+      </div>
+      <div className="flex items-center justify-start w-10 mr-3">
+        <ArrowBigUp
+          onClick={(e) => {
+            e.stopPropagation()
+            handleUpvote(idea.id)
+          }}
+          className={`w-5 h-5 cursor-pointer transition-all duration-300 ${
+            idea.isUpvoted ? "fill-chart-1 text-chart-1" : "text-chart-1 hover:scale-110"
+          }`}
+        />
+        <span
+          className={`text-sm font-medium my-1 transition-all duration-300 ${
+            idea.isUpvoted ? "font-bold text-chart-1" : "text-chart-1"
+          }`}
+        >
+          {idea.upvotes}
+        </span>
+     
+      </div>
     </Card>
   )
 }

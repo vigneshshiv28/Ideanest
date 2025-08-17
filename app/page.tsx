@@ -16,6 +16,26 @@ import { Idea } from "@/types/ideas"
 
 const IDEAS_PER_PAGE = 10
 
+interface VoteRecord {
+  user_id: string;
+}
+
+interface UserRecord {
+  name: string;
+}
+
+interface IdeaRecord {
+  id: string;
+  title: string;
+  description: string;
+  created_at: string;
+  users?: UserRecord;
+  votes?: VoteRecord[];
+  author_name?: string;
+  upvote_count?: number;
+  voter_ids?: string[];
+}
+
 export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState("")
   const { theme, setTheme } = useTheme()
@@ -132,8 +152,8 @@ export default function HomePage() {
       }
       const userId = currentUserId !== undefined ? currentUserId : useUserStore.getState().user?.id
   
-      const fetchedIdeas: Idea[] = data.map((idea:any) => {
-        const voterIds = idea.votes?.map((vote:any)  => vote.user_id) || []
+      const fetchedIdeas: Idea[] = data.map((idea:IdeaRecord) => {
+        const voterIds = idea.votes?.map((vote:VoteRecord)  => vote.user_id) || []
         return {
           id: idea.id,
           title: idea.title,
@@ -425,7 +445,7 @@ export default function HomePage() {
             {!currentHasMore && filteredIdeas.length > 0 && (
               <div className="text-center py-6 sm:py-8">
                 <div className="bg-card/80 backdrop-blur-sm rounded-full px-4 py-2 shadow-md inline-block border border-border">
-                  <p className="text-muted-foreground text-base">You've reached the end!</p>
+                  <p className="text-muted-foreground text-base">You&apos;ve reached the end!</p>
                 </div>
               </div>
             )}
